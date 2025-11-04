@@ -35,8 +35,14 @@ app.layout = html.Div([
                 options=[{"label": x, "value": x} for x in sorted(df["Company"].unique())],
                 multi=True,
                 className="six columns",
-                style={"width": "50%"}
+                style={
+                    "width": "100%",
+                    "whiteSpace": "nowrap",
+                    "overflow": "hidden",
+                    "textOverflow": "ellipsis"
+                }
             ),
+            style={"flex": "1"}
         ),
 
         # Segundo dropdown (selección de variable numérica)
@@ -47,10 +53,16 @@ app.layout = html.Div([
                 clearable=False,
                 options=[{"label": x, "value": x} for x in sales_list],
                 className="six columns",
-                style={"width": "50%"}
+                style={"width": "100%"}
             ),
+            style={"flex": "1"}
         ),
-    ], className="custom-dropdown", style={"display": "flex", "gap": "20px"}),
+    ], className="custom-dropdown", style={
+        "display": "flex",
+        "gap": "20px",
+        "alignItems": "center",
+        "marginBottom": "20px"
+    }),
 
     # Gráficas
     html.Div([dcc.Graph(id="bar", figure={})]),
@@ -122,6 +134,6 @@ def display_value(selected_stock, selected_numeric):
 
     return fig, fig2, table
 
-# Paso 5_: correr el app con la version para github
+# Paso 5_: correr el app con la versión para github
 if __name__ == "__main__":
     app.run_server(debug=False, host="0.0.0.0", port=10000)
